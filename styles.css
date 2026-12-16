@@ -17,7 +17,7 @@ img,svg{display:block}
 .hdr{position:sticky;top:0;z-index:20;background:rgba(11,13,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hdr__in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
 .logo{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:1.1rem}
-.logo__mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#06110c;font-weight:900;font-size:.85rem}
+.logo__mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#06110c;font-weight:950;font-size:.78rem;letter-spacing:-.04em}
 .logo span em{font-style:normal;color:var(--accent)}
 .nav{display:flex;gap:1.25rem}
 .nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
@@ -32,7 +32,7 @@ img,svg{display:block}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 
 /* Hero */
-.hero{position:relative;padding:5.5rem 0 4rem;overflow:hidden}
+.hero{position:relative;padding:6.5rem 0 5rem;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-40% -10% auto;height:620px;
   background:radial-gradient(closest-side,rgba(124,245,196,.18),transparent 70%),radial-gradient(closest-side at 75% 40%,rgba(106,168,255,.16),transparent 70%);pointer-events:none}
 .hero .wrap{position:relative}
