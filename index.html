@@ -1,156 +1,820 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HazardFX — Practical AI services built in Kentucky</title>
-<meta name="description" content="HazardFX builds practical AI services for resumes, dating profiles, storybooks, meal and workout plans, travel itineraries, budgets, and small-business chatbots.">
-<meta name="theme-color" content="#0b0d12">
-<meta property="og:title" content="HazardFX">
-<meta property="og:description" content="Practical AI services, built close to home.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237cf5c4'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='900' font-size='13' text-anchor='middle' fill='%2306110c'%3EFX%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css">
-<script src="links.js" defer></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#070605" />
+<meta name="description" content="Hollow9 Technologies — an AI-native umbrella company building apps, agents, media, and care technology. Thoughts Spoken Into Reality." />
+<link rel="icon" href="assets/image1.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<title>Hollow9 Technologies — Thoughts Spoken Into Reality</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#070605; --bg2:#0d0b08; --surface:#121009; --surface2:#181410;
+  --ink:#fff6e6; --muted:#c9b99c; --faint:#8d7f68;
+  --line:#3a2f1f; --line2:#57452a;
+  --orange:#ff9c1a; --gold:#ffc15b; --ember:#ff6a2b; --soft:#2e200c;
+  --green:#9be15d;
+  --display:"Chakra Petch",sans-serif; --mono:"IBM Plex Mono",monospace; --body:"Inter",system-ui,sans-serif;
+  --shadow:0 30px 80px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:280px;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(900px 500px at 85% -5%,rgba(255,156,26,.14),transparent 60%),
+   radial-gradient(700px 500px at -10% 30%,rgba(255,106,43,.07),transparent 60%),
+   linear-gradient(rgba(255,156,26,.045) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(255,156,26,.045) 1px,transparent 1px);
+  background-size:auto,auto,54px 54px,54px 54px}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+.shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.04}
+header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(7,6,5,.88);backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:34px;height:44px;object-fit:cover;object-position:center 30%;border:1px solid var(--line2)}
+.brand b{font-family:var(--display);letter-spacing:.14em;font-size:15px;display:block;line-height:1.1}
+.brand b span{color:var(--orange)}
+.brand small{font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:var(--faint);text-transform:uppercase}
+nav{display:flex;gap:24px;align-items:center}
+nav a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--gold)}
+.nav-cta{border:1px solid var(--orange);color:var(--orange)!important;padding:9px 14px}
+.nav-cta:hover{background:var(--orange);color:#1a0e02!important}
+.burger{display:none;background:none;border:1px solid var(--line2);color:var(--gold);width:42px;height:38px;cursor:pointer;font-size:17px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,84px);align-items:center;padding:clamp(64px,9vw,118px) 0 84px}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--orange);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--orange)}
+h1{margin-top:24px;font-size:clamp(46px,7.4vw,96px);letter-spacing:-.03em;font-weight:700;text-transform:uppercase}
+h1 .grad{display:block;background:linear-gradient(92deg,var(--gold),var(--orange) 55%,var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{max-width:620px;margin:26px 0 0;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.hero p.lede strong{color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:1px solid var(--orange);background:var(--orange);color:#1a0e02;text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--orange);color:var(--gold)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:38px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+.hero-meta b{color:var(--gold);font-weight:600}
+.hero-visual .frame{border:1px solid var(--line2);background:#000;box-shadow:var(--shadow),0 0 90px rgba(255,156,26,.16);position:relative;overflow:hidden}
+.hero-visual img{display:block;width:100%;height:auto;aspect-ratio:9/12.5;object-fit:cover;object-position:center 18%}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.72));pointer-events:none}
+.frame-tag{position:absolute;left:16px;bottom:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.corner{position:absolute;width:22px;height:22px;border:2px solid var(--orange);z-index:2}
+.corner.tl{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.corner.br{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+.ticker-track span{padding:0 26px}
+.ticker-track i{color:var(--orange);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}html{scroll-behavior:auto}}
+section{padding:100px 0}
+.sec-head{display:grid;grid-template-columns:.55fr 1.45fr;gap:44px;margin-bottom:52px}
+.sec-num{font-family:var(--mono);color:var(--orange);font-size:12px;letter-spacing:.14em}
+h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.02em;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--orange)}
+.sec-intro{max-width:680px;margin:16px 0 0;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(34px,6vw,80px);align-items:start}
+.about-grid p{color:var(--muted);margin:0 0 18px}
+.about-grid p strong{color:var(--ink)}
+.slogan{font-family:var(--display);font-size:clamp(24px,3.4vw,38px);line-height:1.2;border-left:3px solid var(--orange);padding-left:22px;margin:30px 0 0;color:var(--ink)}
+.slogan span{color:var(--orange)}
+.pillars{border:1px solid var(--line);background:var(--surface)}
+.pillar{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px;border-bottom:1px solid var(--line)}
+.pillar:last-child{border-bottom:0}
+.pillar .n{font-family:var(--mono);color:var(--orange);font-size:12px;padding-top:3px}
+.pillar b{font-family:var(--display);font-size:17px}
+.pillar p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+/* ecosystem */
+.eco{background:var(--bg2);border-block:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.filters button{background:transparent;border:1px solid var(--line2);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:9px 15px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#1a0e02;font-weight:600}
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border:1px solid var(--line);background:var(--surface);padding:26px;display:flex;flex-direction:column;position:relative;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card[hidden]{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+.card-id{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border:1px solid;white-space:nowrap}
+.chip.live{color:var(--green);border-color:rgba(155,225,93,.5);background:rgba(155,225,93,.08)}
+.chip.dev{color:var(--gold);border-color:rgba(255,193,91,.5);background:rgba(255,193,91,.08)}
+.chip.concept{color:var(--muted);border-color:var(--line2);background:rgba(255,255,255,.03)}
+.card h3{font-size:24px;text-transform:uppercase;letter-spacing:.01em}
+.card .role{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.card p{color:var(--muted);font-size:14px;margin:14px 0 0;flex:1}
+.card ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px dashed var(--line);display:grid;gap:7px}
+.card li{font-size:12.5px;color:var(--muted);padding-left:16px;position:relative}
+.card li::before{content:"▸";position:absolute;left:0;color:var(--orange)}
+.card .dl{margin-top:20px;display:grid;gap:12px}
+.card .dl .btn{width:100%;text-align:center}
+.card .dl-note{font-size:12px;color:var(--faint);line-height:1.6;margin:0}
+.card .dl-note b{color:var(--muted);font-weight:600}
+.core-strip{margin-top:18px;border:1px solid var(--line2);background:linear-gradient(92deg,var(--soft),var(--surface) 55%);padding:24px 26px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.core-strip img{width:44px;height:60px;object-fit:cover;object-position:center 30%;border:1px solid var(--line2)}
+.core-strip b{font-family:var(--display);font-size:18px;text-transform:uppercase}
+.core-strip p{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:720px}
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);background:var(--surface)}
+.svc{padding:30px;border-bottom:1px solid var(--line)}
+.svc:nth-child(odd){border-right:1px solid var(--line)}
+.svc:nth-last-child(-n+2){border-bottom:0}
+.svc .div{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--orange);text-transform:uppercase}
+.svc h3{font-size:21px;margin-top:10px;text-transform:uppercase}
+.svc p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.svc .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.svc .tags span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);padding:4px 9px}
+.svc.wide{grid-column:1/-1;border-right:0}
+.engage{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.engage div{border-top:2px solid var(--orange);padding-top:16px}
+.engage b{font-family:var(--display)}
+.engage p{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+/* process */
+.process{background:#050403;border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{border:1px solid var(--line);background:var(--surface);padding:26px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--display);font-size:44px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--orange);display:block;line-height:1}
+.step h3{font-size:19px;margin-top:20px;text-transform:uppercase}
+.step p{color:var(--muted);font-size:13.5px;margin:10px 0 0}
+.step .arrow{position:absolute;top:38px;right:-16px;color:var(--orange);font-size:18px;z-index:2}
+.step:last-child .arrow{display:none}
+/* intake */
+.intake-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(34px,6vw,76px);align-items:start}
+.intake-note{color:var(--muted);margin-top:18px;max-width:440px}
+.intake-note strong{color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-family:var(--mono);color:var(--orange);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:0;padding:13px 14px;background:var(--bg2);color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-offset:2px}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brief-out{grid-column:1/-1;border:1px solid var(--line2);background:#050403;padding:20px;display:none}
+.brief-out.show{display:block}
+.brief-out h3{font-size:15px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.brief-out pre{white-space:pre-wrap;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:var(--muted);margin:0}
+.brief-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.brief-tools button,.brief-tools a{background:transparent;border:1px solid var(--orange);color:var(--orange);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;cursor:pointer;text-decoration:none}
+.brief-tools button:hover,.brief-tools a:hover{background:var(--orange);color:#1a0e02}
+.form-status{font-family:var(--mono);font-size:11px;color:var(--faint)}
+/* roadmap */
+.road{display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;align-items:start}
+.stamp{background:linear-gradient(150deg,var(--gold),var(--orange) 60%,var(--ember));color:#1a0e02;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.stamp small{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:10.5px;font-weight:600}
+.stamp strong{font-family:var(--display);font-size:clamp(42px,5.4vw,64px);line-height:.95;text-transform:uppercase}
+.road-list{border-top:1px solid var(--line)}
+.road-row{display:grid;grid-template-columns:130px 1fr auto;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.road-row .when{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.08em;padding-top:4px}
+.road-row b{font-family:var(--display);font-size:17px}
+.road-row p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+/* contact */
+.contact{background:var(--surface);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(34px,6vw,80px);align-items:center}
+.contact p{color:var(--muted);max-width:520px}
+.contact-card{border:1px solid var(--line2);background:var(--bg2);padding:28px;box-shadow:14px 14px 0 rgba(255,156,26,.22)}
+.contact-card .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.contact-card .row:last-of-type{border-bottom:0}
+.contact-card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.contact-card .v{text-align:right;color:var(--ink)}
+.contact-card .v a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--orange);word-break:break-all}
+.contact-card .v a:hover,.contact-card .v a:focus-visible{color:var(--orange)}
+footer{padding:36px 0 46px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;color:var(--faint);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.foot nav{gap:18px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:960px){
+  .eco-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step .arrow{display:none}
+}
+@media (max-width:820px){
+  .burger{display:block}
+  nav#mainNav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(7,6,5,.97);border-bottom:1px solid var(--line);padding:10px 20px 18px}
+  nav#mainNav.open{display:flex}
+  nav#mainNav a{padding:13px 2px;border-bottom:1px solid var(--line);font-size:12px}
+  nav#mainNav .nav-cta{border:1px solid var(--orange);text-align:center;margin-top:12px}
+  .hero,.about-grid,.intake-grid,.contact-grid,.road{grid-template-columns:1fr}
+  .hero{padding-top:56px}
+  .hero-visual{max-width:430px}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  section{padding:76px 0}
+  .svc-grid{grid-template-columns:1fr}
+  .svc:nth-child(odd){border-right:0}
+  .svc:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .svc:last-child{border-bottom:0}
+  .engage{grid-template-columns:1fr}
+  .core-strip{grid-template-columns:auto 1fr}
+  .core-strip .chip{grid-column:2;justify-self:start}
+}
+@media (max-width:560px){
+  .shell{width:calc(100% - 28px)}
+  .eco-grid,.steps{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .field.full,.form-actions,.brief-out{grid-column:1}
+  .road-row{grid-template-columns:1fr;gap:6px}
+  .road-row .chip{justify-self:start}
+  .stamp{min-height:210px}
+  h1{font-size:clamp(40px,13.5vw,58px)}
+}
+</style>
 </head>
 <body>
-<a class="skip" href="#services">Skip to services</a>
-
-<header class="hdr">
-  <div class="wrap hdr__in">
-    <a class="logo" href="./" aria-label="HazardFX home"><span class="logo__mark">FX</span><span>Hazard<em>FX</em></span></a>
-    <nav class="nav" aria-label="Main">
+<header>
+  <div class="shell nav">
+    <a class="brand" href="#top" aria-label="Hollow9 Technologies home">
+      <img src="assets/image1.jpg" alt="" />
+      <span><b>HOLLOW<span>9</span></b><small>Technologies</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Primary">
+      <a href="#about">Company</a>
+      <a href="#ecosystem">Ecosystem</a>
       <a href="#services">Services</a>
-      <a href="#how">How it works</a>
-      <a href="#after">After you buy</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="#process">Process</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="store/">Store</a>
+      <a class="nav-cta" href="#intake">Start a project</a>
     </nav>
-    <a class="btn btn--primary" href="#services">Browse</a>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Practical AI · Hazard, Kentucky</span>
-      <h1>Real work, <span class="grad">made easier with AI</span></h1>
-      <p class="lead">From a sharper resume to a smarter website, HazardFX turns everyday needs into finished, human-reviewed results.</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#services">See services</a>
-        <a class="btn" href="#how">How it works</a>
+<main id="top">
+  <div class="shell hero">
+    <div>
+      <div class="eyebrow">Hollow9 Technologies // Umbrella Company</div>
+      <h1>Thoughts spoken<span class="grad">into reality.</span></h1>
+      <p class="lede">Hollow9 Technologies is the parent company behind a growing ecosystem of <strong>apps, AI agents, media, and care technology</strong> — built founder-led in Hazard, Kentucky, and engineered around one rule: the machine assists, the human decides.</p>
+      <div class="actions">
+        <a class="btn" href="#ecosystem">Explore the ecosystem</a>
+        <a class="btn ghost" href="#intake">Speak your idea</a>
       </div>
-      <ul class="hero__points">
-        <li>Most orders in 48 hours</li>
-        <li>Flat, upfront prices</li>
-        <li>Reviewed by a person</li>
-      </ul>
+      <div class="hero-meta">
+        <span><b>11</b> ecosystem products</span>
+        <span><b>05</b> service divisions</span>
+        <span><b>01</b> rule — human authority</span>
+      </div>
     </div>
-  </section>
-
-  <section id="services" class="alt" aria-labelledby="services-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="services-h">Services</h2>
-        <p>Search or filter by category. Every price is the full price.</p>
+    <div class="hero-visual">
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="assets/image2.jpg" alt="Hollow9 Technologies identity — a glowing orange circuit-board 9 above the company name and slogan, Thoughts Spoken Into Reality" />
+        <span class="frame-tag">Mark // 09 — Circuit Identity</span>
       </div>
-      <div class="tools">
-        <label class="search">
-          <span class="skip">Search services</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
-          <input id="search" type="search" placeholder="Search services, e.g. resume, travel, chatbot" autocomplete="off">
-        </label>
-        <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
-      </div>
-      <div id="grid" class="grid" aria-live="polite"></div>
-      <p id="empty" class="empty" hidden>No services match that. Try another word or category, or <a href="mailto:jaimelpratt@gmail.com?subject=Custom%20AI%20request">ask about a custom request</a>.</p>
-      <noscript><p class="empty">Turn on JavaScript to see the service list, or email <a href="mailto:jaimelpratt@gmail.com">jaimelpratt@gmail.com</a> to order.</p></noscript>
     </div>
-  </section>
+  </div>
 
-  <section id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="how-h">How it works</h2>
-        <p>Three steps, no accounts to create.</p>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+  <section id="about">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div class="sec-num">01 / Company</div>
+        <div><h2>One company.<br />Every idea <em>under one roof.</em></h2></div>
       </div>
-      <ol class="steps">
-        <li><h3>Choose and pay</h3><p>Pick the service you want and tap “Buy now” to check out securely.</p></li>
-        <li><h3>Send your details</h3><p>Email us the info we need for your order: your goals, photos, numbers, or dates.</p></li>
-        <li><h3>Get your result</h3><p>We build it with AI, a person reviews it, and it lands in your inbox on time.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="after" class="alt" aria-labelledby="after-h">
-    <div class="wrap after">
-      <div>
-        <div class="sec-head">
-          <h2 id="after-h">After you buy</h2>
-          <p>Email your details to <a href="mailto:jaimelpratt@gmail.com">jaimelpratt@gmail.com</a>, or fill in the form, which opens a ready-to-send email. Your delivery clock starts once we have them.</p>
+      <div class="about-grid">
+        <div class="reveal">
+          <p><strong>Hollow9 Technologies is an AI-native umbrella company.</strong> Like a parent label over many artists, Hollow9 holds the products, the agent systems, the media work, and the client services — so each project shares the same memory, the same tools, and the same standard instead of starting from zero.</p>
+          <p>The work spans elderly-care software, a phone-resident agent, multi-agent councils, sky photography, and client builds. Different surfaces, one protocol: <strong>plan before execution, confirm consequential steps, keep memory inspectable, fail closed.</strong></p>
+          <p>Everything is founder-led and open about its stage. If something is live, this site says live. If it is still in development or a concept, it says that too — no borrowed credibility.</p>
+          <p class="slogan">“The enemy thinks the game’s already won. <span>That’s why we’re dangerous.”</span></p>
         </div>
-        <ul>
-          <li><strong>Dating profile:</strong> your current bio and prompts, 6–12 photos, and what you're looking for.</li>
-          <li><strong>Resume:</strong> your current resume (or work history) and a link to the job you want.</li>
-          <li><strong>Storybook:</strong> your child's first name, age, favorite things, and a theme.</li>
-          <li><strong>Meal &amp; workout:</strong> goals, foods you love or avoid, any allergies, and equipment you have.</li>
-          <li><strong>Travel:</strong> destination, dates, budget, and what you enjoy.</li>
-          <li><strong>Budget &amp; debt:</strong> monthly income, bills, and debts with balances and rates. Never send passwords or full account numbers.</li>
-          <li><strong>AI chatbot:</strong> your website address, business hours, and your most common customer questions.</li>
-        </ul>
+        <div class="pillars reveal">
+          <div class="pillar"><span class="n">P.01</span><div><b>Human authority</b><p>Agents prepare precise operations. A person approves anything consequential — sends, deletes, settings, money.</p></div></div>
+          <div class="pillar"><span class="n">P.02</span><div><b>Local-first where it counts</b><p>Private computation and inspectable memory stay on hardware the operator controls whenever the job allows it.</p></div></div>
+          <div class="pillar"><span class="n">P.03</span><div><b>Honest status</b><p>Live, in development, or concept — every product on this page is labeled with where it actually stands.</p></div></div>
+          <div class="pillar"><span class="n">P.04</span><div><b>Built to compound</b><p>Each product feeds the shared core — memory, agents, media pipeline — so the ecosystem gets stronger as it grows.</p></div></div>
+        </div>
       </div>
-      <form id="order-form" class="form" aria-label="Order details">
-        <label>Service
-          <select id="od-service" name="service" required><option value="">Choose a service…</option></select>
-        </label>
-        <label>Your name
-          <input name="name" autocomplete="name" required>
-        </label>
-        <label>Email you used at checkout
-          <input name="email" type="email" autocomplete="email" required>
-        </label>
-        <label>Details <small>(you can attach photos or files in the email)</small>
-          <textarea name="details" required placeholder="Tell us what you need…"></textarea>
-        </label>
-        <button class="btn btn--primary" type="submit">Open email with my details</button>
+    </div>
+  </section>
+
+  <section class="eco" id="ecosystem">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div class="sec-num">02 / Ecosystem</div>
+        <div>
+          <h2>The rolling<br /><em>Hollow9 ecosystem.</em></h2>
+          <p class="sec-intro">Eleven products and labels under one parent company, each labeled with its real stage — five with a downloadable Android beta right now. Filter by status — what you see is where each one actually stands today.</p>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filter products by status">
+        <button type="button" data-filter="all" aria-pressed="true">All products</button>
+        <button type="button" data-filter="live" aria-pressed="false">Live</button>
+        <button type="button" data-filter="dev" aria-pressed="false">In development</button>
+        <button type="button" data-filter="concept" aria-pressed="false">Concept</button>
+      </div>
+      <div class="eco-grid" id="ecoGrid">
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 01 — Care</span><span class="chip dev">In development</span></div>
+          <h3>Daybook Care</h3>
+          <div class="role">Elderly-care companion app</div>
+          <p>A daily-care companion for older adults and the family around them — routines, check-ins, and a calm helper that keeps the day on track without taking over.</p>
+          <ul>
+            <li>Android build in hand (v1.1.2), not yet on the Play Store</li>
+            <li>Local helper logic — no live AI deciding for anyone</li>
+            <li>Alerts route to family through Hollow9 channels</li>
+          </ul>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 02 — Agent</span><span class="chip dev">In development</span></div>
+          <h3>Gremlin</h3>
+          <div class="role">Phone-resident power-user agent</div>
+          <p>The hands of the ecosystem: an Android agent surface that captures intent, shows the plan, and waits at a confirmation gate before any tool acts on the device.</p>
+          <ul>
+            <li>Working Android MVP (Kotlin / Jetpack Compose)</li>
+            <li>Permission-transparent, narrow first capability</li>
+            <li>Pairs with the Hollow9 Core + AEON memory layer</li>
+          </ul>
+        </article>
+        <article class="card reveal" data-status="live">
+          <div class="card-top"><span class="card-id">H9 // 03 — Media</span><span class="chip live">Live</span></div>
+          <h3>Hazard.FX</h3>
+          <div class="role">Photography &amp; visual media</div>
+          <p>The camera arm of Hollow9 — night-sky and Hazard, Kentucky photography shot on phone and published as Hazard.FX / HazrdFX. The work gets posted; the photographer stays mysterious.</p>
+          <ul>
+            <li>Active photography and local visual documentation</li>
+            <li>Google Maps contributor imagery</li>
+            <li>Feeds the branding &amp; media division</li>
+          </ul>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 04 — Sky</span><span class="chip dev">Downloadable beta</span></div>
+          <h3>HazardFX Skywatch</h3>
+          <div class="role">Night-sky observation app</div>
+          <p>A sky-observation app growing out of the Hazard.FX night work — object-by-object identification of what's actually up there, documented frame by frame. A downloadable Android build is ready now.</p>
+          <ul>
+            <li>Builds on the existing night-sky photo archive</li>
+            <li>Identification-first: name it before you claim it</li>
+            <li>Android beta v3.0.1 — direct download below</li>
+          </ul>
+          <div class="dl">
+            <a class="btn" href="downloads/skywatch-v3.0.1.apk" download="HazardFXSkywatch-3.0.1.apk">Download Skywatch for Android (APK)</a>
+            <p class="dl-note"><b>Install notes:</b> Android only, v3.0.1 (119 KB). This is a direct APK download — Skywatch is <b>not on Google Play yet</b>, so your phone may ask you to allow installs from your browser before it will install. If you have the old v2.0.0, uninstall it first: v3.0.1 is signed with a different key and will not install over it.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 05 — Advocacy</span><span class="chip dev">In development</span></div>
+          <h3>Advocate Swarm</h3>
+          <div class="role">Coordinated advocacy agents</div>
+          <p>A coordinated set of agents that help ordinary people push paperwork, records requests, and follow-ups through systems that count on them giving up. An early Android build is downloadable now.</p>
+          <ul>
+            <li>Born from real housing &amp; records fights in Hazard</li>
+            <li>Human signs every letter — agents only prepare</li>
+            <li>Android beta v1.0.0 — direct download below</li>
+          </ul>
+          <div class="dl">
+            <a class="btn" href="downloads/advocate-swarm-v1.0.0.apk" download="AdvocateSwarm-1.0.0.apk">Download Advocate Swarm for Android (APK)</a>
+            <p class="dl-note"><b>Important:</b> Advocate Swarm is <b>not a lawyer</b> and does not give legal advice — it helps prepare and organize, and routes legal questions to an attorney. It <b>sends nothing without your approval</b>.</p>
+            <p class="dl-note"><b>Install notes:</b> Android only, v1.0.0 (141 KB). Direct APK download — <b>not on Google Play yet</b>, so your phone may ask you to allow installs from your browser.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 06 — Council</span><span class="chip dev">Downloadable beta</span></div>
+          <h3>Hollow9 Council</h3>
+          <div class="role">Multi-agent AI workspace</div>
+          <p>The brain trust: a multi-agent AI workspace where specialist personas — Atlas, Echo, Xeygin, Xtrekr, and Kaelum — deliberate through a shared memory ledger, with the operator holding the final vote on every action.</p>
+          <ul>
+            <li>Shared Memory Ledger keeps agents in sync</li>
+            <li>No agent sends, spends, or files without approval</li>
+            <li>Android beta v1.0.0 — direct download below</li>
+          </ul>
+          <div class="dl">
+            <a class="btn" href="downloads/hollow9-council-v1.0.0.apk" download="Hollow9Council-1.0.0.apk">Download Council for Android (APK)</a>
+            <p class="dl-note"><b>Install notes:</b> Android only, v1.0.0 (41 KB). Direct APK download — <b>not on Google Play yet</b>, so your phone may ask you to allow installs from your browser.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 07 — Memory</span><span class="chip dev">Downloadable beta</span></div>
+          <h3>Recall</h3>
+          <div class="role">Tap-to-record notes &amp; transcription</div>
+          <p>For the conversations you'd otherwise lose: tap to record, get a live transcription, and search your notes later. The microphone only runs when you tap — <strong>no always-on listening</strong>.</p>
+          <ul>
+            <li>Tap-to-record with live transcription</li>
+            <li>Searchable notes from what was said</li>
+            <li>Android beta v1.0.0 — direct download below</li>
+          </ul>
+          <div class="dl">
+            <a class="btn" href="downloads/recall-v1.0.0.apk" download="Recall-1.0.0.apk">Download Recall for Android (APK)</a>
+            <p class="dl-note"><b>Recording note:</b> Kentucky is a one-party-consent state — if you're part of the conversation, you can record it. Laws differ elsewhere; check yours before recording anyone.</p>
+            <p class="dl-note"><b>Install notes:</b> Android only, v1.0.0 (33 KB). Direct APK download — <b>not on Google Play yet</b>, so your phone may ask you to allow installs from your browser.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 08 — Sensors</span><span class="chip dev">Downloadable beta</span></div>
+          <h3>HazardFX Spectrum</h3>
+          <div class="role">Spectrum &amp; sensor tool</div>
+          <p>The instrument panel of the HazardFX line — a spectrum and sensor tool that reads what your phone's hardware can sense and shows it plainly, in the same identification-first spirit as Skywatch.</p>
+          <ul>
+            <li>Spectrum and on-device sensor readings</li>
+            <li>Pairs with the HazardFX night-sky work</li>
+            <li>Android beta v1.2.1 — direct download below</li>
+          </ul>
+          <div class="dl">
+            <a class="btn" href="downloads/hazardfx-spectrum-v1.2.1.apk" download="HazardFXSpectrum-1.2.1.apk">Download Spectrum for Android (APK)</a>
+            <p class="dl-note"><b>Install notes:</b> Android only, v1.2.1 (1.8 MB). Direct APK download — <b>not on Google Play yet</b>, so your phone may ask you to allow installs from your browser. v1.2.1 installs over v1.2.0; if you're on v1.1.0, uninstall that first.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-status="dev">
+          <div class="card-top"><span class="card-id">H9 // 09 — Lab</span><span class="chip dev">In development</span></div>
+          <h3>Umbra</h3>
+          <div class="role">Hollow9 lab project</div>
+          <p>A Hollow9 build currently in development in the lab. It joins the ecosystem when it's ready to be shown honestly — no download yet, and no claims ahead of the work.</p>
+          <ul>
+            <li>In active development</li>
+            <li>Built on the shared Hollow9 core</li>
+            <li>Download when a real build is ready</li>
+          </ul>
+        </article>
+        <article class="card reveal" data-status="concept">
+          <div class="card-top"><span class="card-id">H9 // 10 — Concept</span><span class="chip concept">Concept</span></div>
+          <h3>Pocketologist</h3>
+          <div class="role">Concept — details private for now</div>
+          <p>A Hollow9 concept in early design. Details stay private while the idea is being worked out — it will be described properly when there's something real to show.</p>
+          <ul>
+            <li>Early concept stage</li>
+            <li>Design work in progress</li>
+            <li>No download — nothing to install yet</li>
+          </ul>
+        </article>
+        <article class="card reveal" data-status="concept">
+          <div class="card-top"><span class="card-id">H9 // 11 — Remembrance</span><span class="chip concept">Concept</span></div>
+          <h3>Heartlink</h3>
+          <div class="role">Memory Companions</div>
+          <p>A gentle place to revisit the people you love. Families could upload photos of a loved one and see them brought to life in a familiar environment — the front porch, the kitchen table, the garden — then talk with them and share memories together, with realistic facial expressions that feel warm and human.</p>
+          <ul>
+            <li>Only photos you own or have family permission to use</li>
+            <li>Always clearly labeled as an AI recreation — never presented as the real person</li>
+            <li>Built for remembrance and family storytelling, not impersonation</li>
+            <li>Concept only — no download or signup yet</li>
+          </ul>
+        </article>
+      </div>
+      <div class="core-strip reveal">
+        <img src="assets/image1.jpg" alt="" />
+        <div>
+          <b>The Hollow9 Core underneath it all</b>
+          <p>Local inference, the AEON persistent-memory store (SQLite-backed add / search / update / forget), and the confirmation-gate protocol. Every product above plugs into the same core — that's what makes it an ecosystem instead of a pile of apps.</p>
+        </div>
+        <span class="chip dev">Core v0 — scaffold tested</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div class="sec-num">03 / Services</div>
+        <div>
+          <h2>Hire the<br /><em>ecosystem.</em></h2>
+          <p class="sec-intro">The same stack that builds Hollow9's own products builds for clients — five divisions, founder-led, scoped and quoted up front. No hourly billing, no surprise invoices.</p>
+        </div>
+      </div>
+      <div class="svc-grid reveal">
+        <div class="svc">
+          <span class="div">Division 01</span>
+          <h3>AI Assistants &amp; Agents</h3>
+          <p>Custom AI assistants and multi-agent systems that do work inside your operation — not demos, not chatbots. Architecture, automation pipelines, and prompt systems rebuilt for accuracy and reliability.</p>
+          <div class="tags"><span>Agent systems</span><span>Automation</span><span>Prompt engineering</span><span>Orchestration</span></div>
+        </div>
+        <div class="svc">
+          <span class="div">Division 02</span>
+          <h3>App Building</h3>
+          <p>AI-native applications from concept to deployed product — Android apps, internal tools, and subscription software you own. Scoped MVP first, then production hardening.</p>
+          <div class="tags"><span>Android apps</span><span>MVPs</span><span>SaaS tools</span><span>Internal platforms</span></div>
+        </div>
+        <div class="svc">
+          <span class="div">Division 03</span>
+          <h3>Websites</h3>
+          <p>Fast, sharp company sites and product pages with a real identity — designed, written, and built as one piece, mobile-first, no template sludge.</p>
+          <div class="tags"><span>Company sites</span><span>Product pages</span><span>Landing pages</span><span>Redesigns</span></div>
+        </div>
+        <div class="svc">
+          <span class="div">Division 04</span>
+          <h3>Branding &amp; Media</h3>
+          <p>Identity systems, photography, and AI-assisted video production — logo to launch film, at the speed of a modern business without an in-house team.</p>
+          <div class="tags"><span>Logo &amp; identity</span><span>Photography</span><span>Brand video</span><span>Content</span></div>
+        </div>
+        <div class="svc wide">
+          <span class="div">Division 05</span>
+          <h3>Automation, Research &amp; Digital Investigation</h3>
+          <p>Workflow automation that connects the tools you already use, plus methodical OSINT and digital-investigation research — documented, sourced, and strictly within the law. Findings separate verified evidence from inference, always.</p>
+          <div class="tags"><span>Workflow automation</span><span>OSINT research</span><span>Scam &amp; fraud investigation</span><span>Security assessment</span><span>Tech consulting</span></div>
+        </div>
+      </div>
+      <div class="engage reveal">
+        <div><b>1 — Scoped conversation</b><p>We assess fit, define the work, and agree on what success looks like before anything moves.</p></div>
+        <div><b>2 — Fixed proposal</b><p>A written scope, timeline, and price. Every engagement is quoted up front.</p></div>
+        <div><b>3 — Build &amp; deliver</b><p>Founder-led execution with direct oversight from first sketch to launch.</p></div>
+      </div>
+      <div class="actions reveal" style="margin-top:28px"><a class="btn" href="store/">Shop ready-made AI services</a><a class="btn ghost" href="#intake">Scope a custom build</a></div>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div class="sec-num">04 / Process</div>
+        <div>
+          <h2>Spoken → built<br /><em>→ launched.</em></h2>
+          <p class="sec-intro">The slogan is the workflow. Every Hollow9 product and client build moves through the same four gates.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="arrow">→</span><h3>Idea spoken</h3><p>You say it plain — a problem, a product, a half-formed thought. No spec document required to start the conversation.</p></div>
+        <div class="step reveal"><span class="arrow">→</span><h3>Brief written</h3><p>The idea becomes a written brief: what it does, who it's for, what it must never do, and how we'll know it works.</p></div>
+        <div class="step reveal"><span class="arrow">→</span><h3>Build in layers</h3><p>A narrow, working slice first — tested honestly, status reported plainly — then hardened and expanded.</p></div>
+        <div class="step reveal"><h3>Launch &amp; roll</h3><p>Ship it, watch it in the real world, and fold what it learns back into the shared Hollow9 core.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="intake">
+    <div class="shell intake-grid">
+      <div class="reveal">
+        <div class="sec-num">05 / Project Intake</div>
+        <h2 style="margin-top:16px">Speak it.<br /><em>We'll brief it.</em></h2>
+        <p class="intake-note">Fill this in and the page generates a <strong>ready-to-send project brief</strong> on the spot — copy it, download it, or open it in your email app. <strong>Nothing is transmitted by this page</strong>; the brief is yours until you send it.</p>
+        <p class="intake-note">Not sure which division fits? Pick “Not sure yet” — sorting that out is part of the scoped conversation.</p>
+      </div>
+      <form id="intakeForm" class="reveal" novalidate>
+        <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" required placeholder="Name or business" /></div>
+        <div class="field"><label for="fType">What are we building?</label>
+          <select id="fType" name="type">
+            <option>AI assistant / agent system</option>
+            <option>Mobile app</option>
+            <option>Website</option>
+            <option>Branding &amp; media</option>
+            <option>Automation / workflow</option>
+            <option>Research / investigation</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field"><label for="fBudget">Budget range</label>
+          <select id="fBudget" name="budget">
+            <option>Not decided yet</option>
+            <option>Under $500</option>
+            <option>$500 – $2,000</option>
+            <option>$2,000 – $10,000</option>
+            <option>$10,000+</option>
+          </select>
+        </div>
+        <div class="field"><label for="fTimeline">Timeline</label>
+          <select id="fTimeline" name="timeline">
+            <option>Flexible</option>
+            <option>As soon as possible</option>
+            <option>Within a month</option>
+            <option>1–3 months</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="field full"><label for="fIdea">The idea, in your words</label><textarea id="fIdea" name="idea" required placeholder="What should it do? Who is it for? What problem does it kill?"></textarea></div>
+        <div class="field full"><label for="fMust">Must-haves &amp; must-nevers (optional)</label><textarea id="fMust" name="must" style="min-height:78px" placeholder="Features it absolutely needs — and anything it must never do."></textarea></div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Generate my brief</button>
+          <span class="form-status" id="formStatus" aria-live="polite">Takes about a minute. Stays on this device.</span>
+        </div>
+        <div class="brief-out" id="briefOut">
+          <h3>Project brief — ready to send</h3>
+          <pre id="briefText"></pre>
+          <div class="brief-tools">
+            <button type="button" id="copyBrief">Copy brief</button>
+            <button type="button" id="downloadBrief">Download .txt</button>
+            <a href="mailto:kentucky@gmx.us?subject=Hollow9%20project%20brief" id="mailBrief">Email brief to kentucky@gmx.us</a>
+          </div>
+        </div>
       </form>
     </div>
   </section>
 
-  <section id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="faq-h">FAQ</h2></div>
-      <div class="faq">
-        <details><summary>Is a real person involved?</summary><p>Yes. AI drafts the work and a person reviews every order before it's delivered.</p></details>
-        <details><summary>How fast will I get my order?</summary><p>Most services are delivered by email within 48 hours of receiving your details. The AI chatbot setup goes live within 5 business days.</p></details>
-        <details><summary>How do I send my information?</summary><p>After you pay, email your details to jaimelpratt@gmail.com or use the order form in “After you buy.” Include the email you used at checkout so we can match your order.</p></details>
-        <details><summary>What if I'm not happy with it?</summary><p>Reply to your delivery email and we'll revise it. See the <a href="refund.html">refund policy</a> for details.</p></details>
-        <details><summary>Is my information private?</summary><p>We only use what you send to complete your order and never sell it. Read the <a href="privacy.html">privacy policy</a>.</p></details>
-        <details><summary>Do you do custom work?</summary><p>Often, yes. Email us what you have in mind and we'll tell you if we can help and what it costs.</p></details>
+  <section class="eco" id="roadmap">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <div class="sec-num">06 / Roadmap</div>
+        <div>
+          <h2>Built in layers.<br /><em>Reported honestly.</em></h2>
+          <p class="sec-intro">A fixed status snapshot — not live telemetry, not investor theater. Dates are when the work landed; next steps are labeled as plans, not promises.</p>
+        </div>
+      </div>
+      <div class="road">
+        <div class="stamp reveal">
+          <small>Current phase</small>
+          <strong>Ecosystem<br />rolling</strong>
+          <small>Core v0 · Daybook v1.1.2 · Site live</small>
+        </div>
+        <div class="road-list reveal">
+          <div class="road-row"><span class="when">2026.09</span><div><b>Hollow9 Core v0 scaffolded</b><p>Persona seed, AEON SQLite memory store, and local-model routing assembled and tested on the PC side.</p></div><span class="chip live">Done</span></div>
+          <div class="road-row"><span class="when">2026.12</span><div><b>Daybook Care v1.1.2 built</b><p>Elderly-care Android app built and in hand. Play Store submission still ahead — listing, privacy policy, and tester round not yet done.</p></div><span class="chip dev">In development</span></div>
+          <div class="road-row"><span class="when">2026.12</span><div><b>Brand identity locked</b><p>The circuit-9 mark, intro film, and “Thoughts Spoken Into Reality” identity rolled out across the ecosystem.</p></div><span class="chip live">Done</span></div>
+          <div class="road-row"><span class="when">NEXT</span><div><b>Gremlin narrow pilot</b><p>Rebrand the Android MVP under Hollow9 and test one power-user capability with a small group before widening permissions.</p></div><span class="chip dev">Planned</span></div>
+          <div class="road-row"><span class="when">NEXT</span><div><b>Council &amp; ledger hardening</b><p>Shared Memory Ledger rules enforced across agents — approval gates before any send, spend, or filing.</p></div><span class="chip dev">Planned</span></div>
+          <div class="road-row"><span class="when">2026.12</span><div><b>Android betas downloadable</b><p>Skywatch v3.0.1, Council v1.0.0, Recall v1.0.0, Spectrum v1.2.1, and Advocate Swarm v1.0.0 are direct APK downloads from the ecosystem grid above — none on Google Play yet.</p></div><span class="chip dev">Beta</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="alt contact" aria-labelledby="contact-h">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="contact-h">Questions? Just ask.</h2><p style="margin-inline:auto">HazardFX is operated by Hollow9Tech in Hazard, Kentucky.</p></div>
-      <a class="mail" href="mailto:jaimelpratt@gmail.com">jaimelpratt@gmail.com</a><br>
-      <a class="btn btn--primary" href="mailto:jaimelpratt@gmail.com?subject=Question%20about%20HazardFX">Email us</a>
+  <section class="contact" id="contact">
+    <div class="shell contact-grid">
+      <div class="reveal">
+        <div class="sec-num">07 / Contact</div>
+        <h2 style="margin-top:16px">Open a<br /><em>protocol channel.</em></h2>
+        <p>Every engagement starts with a conversation. Tell us what's slowing you down — we'll tell you honestly whether Hollow9 is the right team to fix it. The fastest start is the intake brief above: generate it, then email it to <a href="mailto:kentucky@gmx.us" style="color:var(--gold)">kentucky@gmx.us</a>.</p>
+        <div class="actions"><a class="btn" href="#intake">Generate a project brief</a><a class="btn ghost" href="mailto:kentucky@gmx.us">Email Hollow9</a></div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="row"><span class="k">Company</span><span class="v">Hollow9 Technologies</span></div>
+        <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:kentucky@gmx.us">kentucky@gmx.us</a></span></div>
+        <div class="row"><span class="k">Base</span><span class="v">Hazard, Kentucky</span></div>
+        <div class="row"><span class="k">Structure</span><span class="v">Founder-led umbrella company</span></div>
+        <div class="row"><span class="k">Divisions</span><span class="v">AI · Apps · Web · Media · Automation</span></div>
+        <div class="row"><span class="k">Engagements</span><span class="v">Scoped &amp; quoted up front</span></div>
+        <div class="row"><span class="k">Slogan</span><span class="v">Thoughts Spoken Into Reality</span></div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="ftr">
-  <div class="wrap ftr__in">
-    <span>© <span id="yr">2026</span> HazardFX · Hollow9Tech · Hazard, KY</span>
-    <nav aria-label="Legal">
-      <a href="terms.html">Terms</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund policy</a>
-      <a href="mailto:jaimelpratt@gmail.com">Contact</a>
+<footer>
+  <div class="shell foot">
+    <span>© 2026 Hollow9 Technologies — Hazard, KY</span>
+    <nav aria-label="Footer">
+      <a href="#about">Company</a><a href="#ecosystem">Ecosystem</a><a href="#services">Services</a><a href="#intake">Intake</a><a href="#top" id="backTop">Top ↑</a>
     </nav>
   </div>
 </footer>
-<script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
+
+<div id="introOverlay" role="dialog" aria-label="Hollow9 Technologies intro" hidden>
+  <video id="introVideo" src="assets/intro.mp4" poster="assets/image2.jpg" muted playsinline preload="auto"></video>
+  <button type="button" id="introSkip">Skip intro →</button>
+  <span id="introHint">Hollow9 Technologies — Thoughts Spoken Into Reality</span>
+</div>
+<style>
+#introOverlay{position:fixed;inset:0;z-index:200;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .9s ease}
+#introOverlay[hidden]{display:none}
+#introOverlay.fading{opacity:0;pointer-events:none}
+#introVideo{width:100%;height:100%;object-fit:cover;background:#000}
+@media (min-aspect-ratio:3/4){#introVideo{object-fit:contain}}
+#introSkip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:2;background:rgba(7,6,5,.72);border:1px solid var(--orange);color:var(--gold);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;cursor:pointer;backdrop-filter:blur(6px)}
+#introSkip:hover,#introSkip:focus-visible{background:var(--orange);color:#1a0e02;outline:none}
+#introHint{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(30px,env(safe-area-inset-bottom));font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,246,230,.75)}
+@media (max-width:560px){#introHint{display:none}}
+</style>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- intro film: first open per session ---------- */
+  var overlay=document.getElementById('introOverlay');
+  var video=document.getElementById('introVideo');
+  var skip=document.getElementById('introSkip');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen=false;
+  try{seen=sessionStorage.getItem('h9-intro-seen')==='1';}catch(e){}
+  function endIntro(instant){
+    try{sessionStorage.setItem('h9-intro-seen','1');}catch(e){}
+    if(overlay.hidden)return;
+    if(instant){overlay.hidden=true;document.body.style.overflow='';return;}
+    overlay.classList.add('fading');
+    document.body.style.overflow='';
+    setTimeout(function(){overlay.hidden=true;try{video.pause();}catch(e){}},950);
+  }
+  if(!seen&&!reduced){
+    overlay.hidden=false;
+    document.body.style.overflow='hidden';
+    var guard=setTimeout(function(){endIntro(false);},14000);
+    function finish(){clearTimeout(guard);endIntro(false);}
+    video.addEventListener('ended',finish);
+    video.addEventListener('error',function(){clearTimeout(guard);endIntro(true);});
+    skip.addEventListener('click',finish);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)finish();});
+    var p=video.play();
+    if(p&&p.catch)p.catch(function(){clearTimeout(guard);endIntro(true);});
+  }else{
+    overlay.hidden=true;
+  }
+
+  /* ---------- mobile nav ---------- */
+  var burger=document.getElementById('burger'),nav=document.getElementById('mainNav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');}
+  });
+
+  /* ---------- ticker ---------- */
+  var items=['Daybook Care','Gremlin','Hazard.FX','HazardFX Skywatch','Advocate Swarm','Hollow9 Council','Recall','HazardFX Spectrum','Umbra','Pocketologist','Heartlink','AEON Memory','Hollow9 Core','Thoughts Spoken Into Reality'];
+  var half=items.map(function(t){return '<span>'+t+'</span><span><i>◆</i></span>';}).join('');
+  document.getElementById('tickerTrack').innerHTML=half+half;
+
+  /* ---------- ecosystem filter ---------- */
+  var buttons=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('#ecoGrid .card');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      buttons.forEach(function(b){b.setAttribute('aria-pressed','false');});
+      btn.setAttribute('aria-pressed','true');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.hidden=!(f==='all'||c.getAttribute('data-status')===f);
+      });
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window&&!reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.12});
+    revealEls.forEach(function(el){io.observe(el);});
+  }else{
+    revealEls.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* ---------- intake brief generator ---------- */
+  var form=document.getElementById('intakeForm');
+  var status=document.getElementById('formStatus');
+  var out=document.getElementById('briefOut');
+  var briefText=document.getElementById('briefText');
+  var currentBrief='';
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('fName').value.trim();
+    var idea=document.getElementById('fIdea').value.trim();
+    if(!name||!idea){
+      status.textContent='Add your name and the idea first — the rest can stay flexible.';
+      (name?document.getElementById('fIdea'):document.getElementById('fName')).focus();
+      return;
+    }
+    var type=document.getElementById('fType').value;
+    var budget=document.getElementById('fBudget').value;
+    var timeline=document.getElementById('fTimeline').value;
+    var must=document.getElementById('fMust').value.trim();
+    var lines=[
+      'HOLLOW9 TECHNOLOGIES — PROJECT BRIEF',
+      'Thoughts Spoken Into Reality',
+      '------------------------------------',
+      'From:      '+name,
+      'Building:  '+type,
+      'Budget:    '+budget,
+      'Timeline:  '+timeline,
+      '',
+      'THE IDEA',
+      idea
+    ];
+    if(must){lines.push('','MUST-HAVES & MUST-NEVERS',must);}
+    lines.push('','Next step requested: a scoped conversation and a fixed proposal.');
+    currentBrief=lines.join('\n');
+    briefText.textContent=currentBrief;
+    out.classList.add('show');
+    document.getElementById('mailBrief').href='mailto:kentucky@gmx.us?subject='+encodeURIComponent('Hollow9 project brief — '+type)+'&body='+encodeURIComponent(currentBrief);
+    status.textContent='Brief generated. Copy it, download it, or email it to kentucky@gmx.us.';
+    out.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  });
+  document.getElementById('copyBrief').addEventListener('click',function(){
+    if(!currentBrief)return;
+    var btn=this;
+    function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy brief';},2000);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentBrief).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=currentBrief;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');done();}catch(e){status.textContent='Copy blocked — select the brief text manually.';}
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById('downloadBrief').addEventListener('click',function(){
+    if(!currentBrief)return;
+    var blob=new Blob([currentBrief],{type:'text/plain'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='hollow9-project-brief.txt';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
+  });
+
+  /* ---------- back to top ---------- */
+  document.getElementById('backTop').addEventListener('click',function(e){
+    e.preventDefault();
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+  });
+}());
+</script>
 </body>
 </html>

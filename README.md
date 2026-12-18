@@ -1,6 +1,8 @@
-# HazardFX
+# Hollow9 Technologies
 
-Static storefront for HazardFX, operated by Hollow9Tech and hosted on GitHub Pages.
+Thoughts Spoken Into Reality.
 
-**Stripe Payment Links:** paste them into the `STRIPE_LINKS` object at the top of `links.js`.
-While a link is empty, its "Buy now" button opens an email to jaimelpratt@gmail.com instead.
+- `/` Hollow9 Technologies company site (ecosystem, services, intake brief, Android beta APKs in `downloads/`)
+- `/store/` Hollow9Tech AI Services store (Stripe links go in `store/links.js`)
+
+Hosted on GitHub Pages: Settings > Pages > Deploy from a branch > main > / (root).
